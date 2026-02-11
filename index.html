@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para el amor de mi vida</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="main-container">
+        <!-- Phase 1: Heart Letter -->
+        <div id="envelope-container">
+            <div id="envelope">
+                <div class="heart"></div>
+            </div>
+            <p id="click-hint">Click para abrir invitación</p>
+        </div>
+
+        <!-- Phase 2 & 3: Canvas for Tree and Floor -->
+        <canvas id="treeCanvas"></canvas>
+
+        <!-- Phase 5: Message and Counter -->
+        <div id="message-container" class="hidden">
+            <div id="counter-box">
+                <h3>Nuestra aventura comenzó hace...</h3>
+                <div id="counter">
+                    <div class="time-unit"><span id="days">0</span> <span>días</span></div>
+                    <div class="time-unit"><span id="hours">00</span> <span>horas</span></div>
+                    <div class="time-unit"><span id="minutes">00</span> <span>minutos</span></div>
+                    <div class="time-unit"><span id="seconds">00</span> <span>segundos</span></div>
+                </div>
+            </div>
+
+            <div id="letter-text"></div>
+
+            <div id="next-arrow" class="hidden">
+                ➜
+            </div>
+        </div>
+
+        <!-- Phase 6: Proposal -->
+        <div id="proposal-container" class="hidden">
+            <h1 id="proposal-question">¿Quieres ser mi San Valentín?</h1>
+            <div id="meme-container" class="hidden">
+                <img id="meme-image" src="" alt="Meme" class="hidden">
+            </div>
+            <div id="buttons-container">
+                <button id="yes-btn">Sí</button>
+                <button id="no-btn">No</button>
+            </div>
+        </div>
+
+        <!-- Phase 7: Success -->
+        <div id="success-container" class="hidden">
+            <img id="success-gif" src="wesker-albert-wesker.gif" alt="Success">
+            <h2>Entonces tenemos una cita el 14, báñate y ponte buenota ;)</h2>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,351 @@
+:root {
+    --lavender: #E6E6FA;
+    --burgundy: #800020;
+    --heart-red: #ff4d4d;
+    --text-color: #333;
+}
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--lavender);
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+}
+
+#main-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Phase 1: Envelope & Heart */
+#envelope-container {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: opacity 1s ease;
+}
+
+#envelope {
+    position: relative;
+    animation: heartbeat 1.5s infinite;
+}
+
+.heart {
+    background-color: var(--burgundy);
+    width: 100px;
+    height: 100px;
+    position: relative;
+    transform: rotate(45deg);
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-color: var(--burgundy);
+    border-radius: 50%;
+}
+
+.heart::before {
+    left: -50px;
+}
+
+.heart::after {
+    top: -50px;
+}
+
+#click-hint {
+    margin-top: 60px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: var(--burgundy);
+}
+
+#envelope-container:hover #click-hint {
+    opacity: 1;
+}
+
+@keyframes heartbeat {
+    0% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.1);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.1);
+    }
+
+    60% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Canvas */
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+/* Phase 5: Message & Counter */
+#message-container {
+    position: absolute;
+    top: 50%;
+    /* Center vertically initially */
+    left: 50%;
+    /* Center horizontally initially */
+    transform: translate(-50%, -50%);
+    /* Center it perfectly */
+    width: 600px;
+    /* Base width */
+    max-width: 90vw;
+    display: flex;
+    flex-direction: column;
+    z-index: 20;
+    opacity: 1;
+    transition: opacity 1s, left 1.5s ease-in-out;
+}
+
+/* When the tree moves right, content moves left */
+#message-container.active {
+    left: 30%;
+    /* Move to the left side */
+}
+
+.hidden {
+    display: none !important;
+    opacity: 0;
+}
+
+#counter-box {
+    text-align: center;
+    /* Keep counter centered */
+    margin-bottom: 2rem;
+    color: var(--burgundy);
+    width: 100%;
+}
+
+#counter-box h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+#counter {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    font-weight: bold;
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.time-unit span:first-child {
+    font-size: 1.5rem;
+    color: var(--burgundy);
+}
+
+.time-unit span:last-child {
+    font-size: 0.8rem;
+    color: #555;
+}
+
+#letter-text {
+    font-family: 'Montserrat', sans-serif;
+    /* Changed to Montserrat for better readability like the image */
+    font-size: 1.1rem;
+    /* Adjusted size */
+    font-weight: 500;
+    line-height: 1.8;
+    color: #000;
+    /* Black text as requested implicitly by visuals */
+    white-space: pre-wrap;
+    /* Preserve newlines */
+    min-height: 200px;
+    text-align: left;
+    /* Align text to left */
+    display: inline-block;
+}
+
+/* Cursor Effect */
+.cursor::after {
+    content: '|';
+    animation: blink 1s infinite;
+    color: #000;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+#next-arrow {
+    align-self: flex-end;
+    margin-top: 1rem;
+    color: var(--burgundy);
+    border: 2px solid var(--burgundy);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    animation: bounceRight 2s infinite;
+}
+
+#next-arrow:hover {
+    background-color: var(--burgundy);
+    color: white;
+}
+
+@keyframes bounceRight {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateX(0);
+    }
+
+    40% {
+        transform: translateX(5px);
+    }
+
+    60% {
+        transform: translateX(3px);
+    }
+}
+
+/* Proposal Scene */
+#proposal-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 20;
+    width: 80%;
+    transition: opacity 0.5s;
+}
+
+#proposal-question {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4rem;
+    color: var(--burgundy);
+    margin-bottom: 20px;
+    transition: transform 0.3s;
+}
+
+#meme-container {
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#meme-image {
+    max-height: 100%;
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+#buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    align-items: center;
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+}
+
+#yes-btn {
+    background-color: #28a745;
+    /* Green */
+    color: white;
+}
+
+#yes-btn:hover {
+    background-color: #218838;
+    transform: scale(1.1);
+}
+
+#no-btn {
+    background-color: #dc3545;
+    /* Red */
+    color: white;
+}
+
+#success-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 30;
+    width: 100%;
+}
+
+#success-gif {
+    max-width: 400px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+#success-container h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: var(--burgundy);
+}
